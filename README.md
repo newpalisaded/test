@@ -1,9 +1,4 @@
-# Gaming Accounts Marketplace
 
-A Next.js marketplace MVP for gaming account listings inspired by G2G-style
-flows. The app demonstrates imported LZT Market inventory, 50% display pricing,
-manual crypto checkout, referral progress toward free accounts, customer review
-sections, and admin oversight screens.
 
 ## Features
 
