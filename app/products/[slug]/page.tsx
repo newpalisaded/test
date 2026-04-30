@@ -4,7 +4,8 @@ import Image from "next/image";
 
 import { ProgressBar } from "@/components/progress-bar";
 import { Reviews } from "@/components/reviews";
-import { formatCurrency, getListingBySlug, getStoredReferralProgress, reviews } from "@/lib/data";
+import { formatCurrency, getListingBySlug, getStoredReferralProgress, listings, reviews } from "@/lib/data";
+import { getMarketplaceListings } from "@/lib/lzt";
 
 type ProductPageProps = {
   params: {
@@ -12,8 +13,9 @@ type ProductPageProps = {
   };
 };
 
-export default function ProductPage({ params }: ProductPageProps) {
-  const listing = getListingBySlug(params.slug);
+export default async function ProductPage({ params }: ProductPageProps) {
+  const liveListings = await getMarketplaceListings();
+  const listing = liveListings.find((item) => item.slug === params.slug) ?? getListingBySlug(params.slug);
 
   if (!listing) {
     notFound();
@@ -26,7 +28,14 @@ export default function ProductPage({ params }: ProductPageProps) {
       <section className="space-y-6">
         <div className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm">
           <div className="relative h-96 overflow-hidden bg-gradient-to-br from-emerald-100 via-sky-100 to-indigo-100">
-            <Image alt={listing.title} className="object-cover" fill src={listing.imageUrl} sizes="(min-width: 1024px) 55vw, 100vw" />
+            <Image
+              alt={listing.title}
+              className="object-cover"
+              fill
+              src={listing.imageUrl}
+              sizes="(min-width: 1024px) 55vw, 100vw"
+              unoptimized
+            />
           </div>
           <div className="space-y-6 p-8">
             <div className="flex flex-wrap items-start justify-between gap-4">
@@ -107,4 +116,8 @@ export default function ProductPage({ params }: ProductPageProps) {
       </aside>
     </main>
   );
+}
+
+export function generateStaticParams() {
+  return listings.map((listing) => ({ slug: listing.slug }));
 }

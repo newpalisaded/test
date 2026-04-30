@@ -29,7 +29,7 @@ Create a `.env.local` file when connecting real services:
 
 ```bash
 LZT_MARKET_TOKEN=your_lzt_market_token
-LZT_MARKET_CATEGORY_URL=https://prod-api.lzt.market/category
+LZT_MARKET_CATEGORY_URL=https://prod-api.lzt.market/category/all
 NEXT_PUBLIC_SITE_URL=https://your-domain.example
 ```
 
@@ -38,9 +38,8 @@ values. Replace them before accepting real payments.
 
 ## LZT Market Sync
 
-`app/api/lzt/sync/route.ts` contains a sync route that calls the LZT Market
-category endpoint through `lib/lzt.ts`, normalizes account data, and applies the
-required marketplace discount:
+`lib/lzt.ts` calls the LZT Market category endpoint server-side, normalizes
+account data, and applies the required marketplace discount:
 
 ```text
 Displayed price = API price * 0.5
@@ -50,6 +49,11 @@ Production follow-up work should persist imported listings in PostgreSQL or
 MongoDB, cache API responses in Redis, run this endpoint from a cron job every
 10-30 minutes, avoid duplicate listings by external ID, and mark listings
 unavailable when they disappear from LZT responses.
+
+The marketplace and home pages try the live LZT feed first and fall back to the
+seeded demo listings when the token or endpoint is missing or the API request
+fails. Never commit real tokens; keep them in `.env.local` or the deployment
+secret store.
 
 ## Referral Tracking
 

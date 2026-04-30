@@ -1,9 +1,12 @@
 import Link from "next/link";
 import { ProductCard } from "@/components/product-card";
 import { categories, listings } from "@/lib/data";
+import { fetchLztListings } from "@/lib/lzt";
 
-export default function HomePage() {
-  const featured = listings.filter((listing) => listing.featured);
+export default async function HomePage() {
+  const liveListings = await fetchLztListings({ limit: 6 });
+  const displayListings = liveListings.length > 0 ? liveListings : listings;
+  const featured = displayListings.filter((listing) => listing.featured).slice(0, 6);
 
   return (
     <main>
@@ -40,8 +43,10 @@ export default function HomePage() {
           <div className="rounded-[2rem] border border-slate-200 bg-white p-5 shadow-2xl">
             <div className="rounded-[1.5rem] bg-slate-950 p-5 text-white">
               <div className="flex items-center justify-between">
-                <span className="text-sm font-semibold text-emerald-300">Live sync preview</span>
-                <span className="rounded-full bg-white/10 px-3 py-1 text-xs">10-30 min cron</span>
+                <span className="text-sm font-semibold text-emerald-300">
+                  {liveListings.length > 0 ? "Live Lolz feed" : "Demo feed preview"}
+                </span>
+                <span className="rounded-full bg-white/10 px-3 py-1 text-xs">10 min cache</span>
               </div>
               <div className="mt-6 space-y-4">
                 {featured.slice(0, 3).map((listing) => (

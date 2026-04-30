@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getListingBySlug, walletAddresses } from "@/lib/data";
+import { getMarketplaceListings } from "@/lib/lzt";
 import { formatCurrency } from "@/lib/pricing";
 
 interface CheckoutPageProps {
@@ -9,8 +10,9 @@ interface CheckoutPageProps {
   };
 }
 
-export default function CheckoutPage({ params }: CheckoutPageProps) {
-  const listing = getListingBySlug(params.slug);
+export default async function CheckoutPage({ params }: CheckoutPageProps) {
+  const marketplaceListings = await getMarketplaceListings();
+  const listing = marketplaceListings.find((item) => item.slug === params.slug) ?? getListingBySlug(params.slug);
 
   if (!listing) {
     notFound();

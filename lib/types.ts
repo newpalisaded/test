@@ -1,10 +1,4 @@
-export type AccountCategory =
-  | "Valorant"
-  | "League of Legends"
-  | "Fortnite"
-  | "Steam"
-  | "Genshin Impact"
-  | "Apex Legends";
+export type AccountCategory = string;
 
 export type AccountListing = {
   id: string;

@@ -17,6 +17,7 @@ export function ProductCard({ listing }: ProductCardProps) {
             src={listing.imageUrl}
             alt={listing.title}
             fill
+            unoptimized
             sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw"
             className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
           />

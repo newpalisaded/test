@@ -1,5 +1,6 @@
 import { ProductCard } from "@/components/product-card";
 import { categories, listings } from "@/lib/data";
+import { getLiveLztListings } from "@/lib/lzt";
 
 type MarketplacePageProps = {
   searchParams?: {
@@ -9,12 +10,15 @@ type MarketplacePageProps = {
   };
 };
 
-export default function MarketplacePage({ searchParams }: MarketplacePageProps) {
+export default async function MarketplacePage({ searchParams }: MarketplacePageProps) {
+  const liveListings = await getLiveLztListings();
+  const marketplaceListings = liveListings.length > 0 ? liveListings : listings;
+  const marketplaceCategories = Array.from(new Set(marketplaceListings.map((listing) => listing.category)));
   const activeCategory = searchParams?.category;
   const query = searchParams?.q?.toLowerCase().trim() ?? "";
   const maxPrice = searchParams?.max ? Number(searchParams.max) : undefined;
 
-  const filteredListings = listings.filter((listing) => {
+  const filteredListings = marketplaceListings.filter((listing) => {
     const matchesCategory = !activeCategory || listing.category === activeCategory;
     const matchesQuery =
       !query ||
@@ -62,7 +66,7 @@ export default function MarketplacePage({ searchParams }: MarketplacePageProps) 
                 name="category"
               >
                 <option value="">All games</option>
-                {categories.map((category) => (
+                {marketplaceCategories.map((category) => (
                   <option key={category} value={category}>
                     {category}
                   </option>
