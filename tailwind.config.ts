@@ -9,13 +9,20 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        brand: {
-          600: "#059669",
-          700: "#047857"
+        fp: {
+          blue: "#4a76a8",
+          "blue-hover": "#3d6590",
+          "blue-light": "#e8f0fa",
+          dark: "#1a1a2e",
+          gray: "#67748e",
+          "light-bg": "#f5f5f7",
+          border: "#e5e5ea",
+          green: "#34c759",
         }
       },
       boxShadow: {
-        soft: "0 24px 80px rgba(15, 23, 42, 0.08)"
+        card: "0 1px 3px rgba(0, 0, 0, 0.08)",
+        "card-hover": "0 4px 12px rgba(0, 0, 0, 0.12)",
       }
     }
   },

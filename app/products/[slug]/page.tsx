@@ -23,96 +23,134 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const referralProgress = getStoredReferralProgress(listing);
 
   return (
-    <main className="mx-auto grid max-w-7xl gap-8 px-4 py-10 lg:grid-cols-[1.1fr_0.9fr]">
-      <section className="space-y-6">
-        <div className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm">
-          <div className="relative h-96 overflow-hidden bg-gradient-to-br from-emerald-100 via-sky-100 to-indigo-100">
-            <Image
-              alt={listing.title}
-              className="object-cover"
-              fill
-              src={listing.imageUrl}
-              sizes="(min-width: 1024px) 55vw, 100vw"
-              unoptimized
-            />
-          </div>
-          <div className="space-y-6 p-8">
-            <div className="flex flex-wrap items-start justify-between gap-4">
-              <div>
-                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-600">
-                  {listing.category}
-                </p>
-                <h1 className="mt-2 text-3xl font-black text-slate-950 md:text-5xl">{listing.title}</h1>
-              </div>
-              <span className="rounded-full bg-emerald-50 px-4 py-2 text-sm font-bold text-emerald-700">
-                Verified seller
-              </span>
-            </div>
-            <p className="text-lg leading-8 text-slate-600">{listing.description}</p>
-            <div className="grid gap-3 sm:grid-cols-3">
-              {[
-                ["Game", listing.game],
-                ["Rank / Level", `${listing.rank} / Level ${listing.level}`],
-                ["Seller", listing.sellerVerified ? "Verified seller" : "Marketplace seller"],
-              ].map(([label, value]) => (
-                <div key={label} className="rounded-2xl bg-slate-50 p-4">
-                  <p className="text-xs uppercase tracking-[0.18em] text-slate-400">{label}</p>
-                  <p className="mt-2 font-bold text-slate-900">{value}</p>
-                </div>
-              ))}
-            </div>
-          </div>
+    <main className="min-h-screen bg-fp-light-bg">
+      {/* Breadcrumb */}
+      <div className="border-b border-fp-border bg-white">
+        <div className="container py-3">
+          <nav className="flex items-center gap-2 text-sm text-fp-gray">
+            <Link href="/marketplace" className="hover:text-fp-blue">Marketplace</Link>
+            <span>›</span>
+            <Link href={`/marketplace?category=${encodeURIComponent(listing.category)}`} className="hover:text-fp-blue">
+              {listing.category}
+            </Link>
+            <span>›</span>
+            <span className="truncate text-fp-dark">{listing.title}</span>
+          </nav>
         </div>
+      </div>
 
-        <Reviews reviews={reviews} />
-      </section>
+      <div className="container py-8">
+        <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
+          {/* Main Content */}
+          <div className="space-y-6">
+            {/* Product Card */}
+            <div className="overflow-hidden rounded-lg border border-fp-border bg-white shadow-card">
+              <div className="relative h-64 overflow-hidden bg-fp-light-bg sm:h-80">
+                <Image
+                  alt={listing.title}
+                  className="object-cover"
+                  fill
+                  src={listing.imageUrl}
+                  sizes="(min-width: 1024px) 60vw, 100vw"
+                  unoptimized
+                />
+                <span className="absolute left-4 top-4 rounded bg-red-500 px-2.5 py-1 text-xs font-bold text-white">
+                  -50%
+                </span>
+              </div>
+              <div className="p-6">
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <p className="text-xs font-medium text-fp-blue">{listing.category}</p>
+                    <h1 className="mt-1 text-2xl font-bold text-fp-dark">{listing.title}</h1>
+                  </div>
+                  {listing.sellerVerified && (
+                    <span className="shrink-0 rounded bg-fp-blue-light px-2 py-1 text-xs font-semibold text-fp-blue">
+                      Verified seller
+                    </span>
+                  )}
+                </div>
+                <p className="mt-4 text-sm leading-relaxed text-fp-gray">{listing.description}</p>
 
-      <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
-        <div className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm">
-          <div className="flex items-end justify-between gap-4">
-            <div>
-              <p className="text-sm font-semibold text-slate-500">Discounted price</p>
-              <p className="text-4xl font-black text-slate-950">{formatCurrency(listing.discountedPrice)}</p>
-              <p className="mt-1 text-sm text-slate-400">
-                <span className="line-through">{formatCurrency(listing.originalPrice)}</span>{" "}
-                <span className="font-bold text-red-500">-50%</span>
+                {/* Attributes */}
+                <div className="mt-5 grid gap-3 sm:grid-cols-3">
+                  {[
+                    ["Game", listing.game],
+                    ["Rank / Level", `${listing.rank} / Lv.${listing.level}`],
+                    ["Seller", listing.sellerVerified ? "Verified" : "Marketplace"],
+                  ].map(([label, value]) => (
+                    <div key={label} className="rounded-md border border-fp-border bg-fp-light-bg p-3">
+                      <p className="text-[11px] font-medium uppercase tracking-wider text-fp-gray">{label}</p>
+                      <p className="mt-1 text-sm font-semibold text-fp-dark">{value}</p>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Tags */}
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {listing.tags.map((tag) => (
+                    <span key={tag} className="rounded bg-fp-light-bg px-2.5 py-1 text-xs font-medium text-fp-gray">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Reviews */}
+            <Reviews reviews={reviews} />
+          </div>
+
+          {/* Sidebar */}
+          <aside className="space-y-4 lg:sticky lg:top-20 lg:self-start">
+            {/* Pricing Card */}
+            <div className="rounded-lg border border-fp-border bg-white p-5 shadow-card">
+              <div className="flex items-end justify-between">
+                <div>
+                  <p className="text-xs font-medium text-fp-gray">Discounted price</p>
+                  <p className="text-3xl font-bold text-fp-dark">{formatCurrency(listing.discountedPrice)}</p>
+                  <p className="mt-1 text-sm text-fp-gray">
+                    <span className="line-through">{formatCurrency(listing.originalPrice)}</span>{" "}
+                    <span className="font-semibold text-red-500">-50%</span>
+                  </p>
+                </div>
+                <span className="rounded bg-fp-blue-light px-2.5 py-1 text-xs font-semibold text-fp-blue">Crypto only</span>
+              </div>
+
+              <div className="mt-5 grid gap-2">
+                <Link
+                  href={`/checkout/${listing.slug}`}
+                  className="rounded-md bg-fp-blue px-4 py-3 text-center text-sm font-semibold text-white transition hover:bg-fp-blue-hover"
+                >
+                  Buy with crypto
+                </Link>
+                <Link
+                  href="/dashboard"
+                  className="rounded-md border border-fp-border px-4 py-3 text-center text-sm font-semibold text-fp-dark transition hover:border-fp-blue hover:text-fp-blue"
+                >
+                  Get this account for FREE
+                </Link>
+              </div>
+            </div>
+
+            {/* Referral Progress */}
+            <div className="rounded-lg border border-fp-border bg-white p-5 shadow-card">
+              <p className="text-xs font-bold uppercase tracking-wider text-fp-blue">Referral progress</p>
+              <h2 className="mt-2 text-sm font-bold text-fp-dark">Invite friends and earn rewards</h2>
+              <p className="mt-1 text-xs text-fp-gray">Every unique click brings you closer to a free account.</p>
+              <div className="mt-4">
+                <ProgressBar
+                  earned={referralProgress.earnings}
+                  target={listing.discountedPrice}
+                />
+              </div>
+              <p className="mt-3 text-[11px] text-fp-gray">
+                IP filtering, rate limiting, and bot scoring protect against abuse.
               </p>
             </div>
-            <span className="rounded-2xl bg-sky-50 px-4 py-3 text-sm font-bold text-sky-700">Crypto only</span>
-          </div>
-
-          <div className="mt-6 grid gap-3">
-            <Link
-              href={`/checkout/${listing.slug}`}
-              className="rounded-2xl bg-emerald-500 px-5 py-4 text-center font-black text-white shadow-lg shadow-emerald-500/25 transition hover:bg-emerald-600"
-            >
-              Buy with crypto
-            </Link>
-            <Link
-              href="/dashboard"
-              className="rounded-2xl border border-slate-200 px-5 py-4 text-center font-black text-slate-900 transition hover:border-sky-300 hover:text-sky-700"
-            >
-              Get this account for FREE
-            </Link>
-          </div>
+          </aside>
         </div>
-
-        <div className="rounded-[2rem] border border-emerald-100 bg-emerald-50 p-6">
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-emerald-700">Referral progress</p>
-          <h2 className="mt-3 text-2xl font-black text-slate-950">Invite friends and earn rewards!</h2>
-          <p className="mt-2 text-slate-600">Every unique click brings you closer to a free account.</p>
-          <div className="mt-5">
-            <ProgressBar
-              earned={referralProgress.earnings}
-              target={listing.discountedPrice}
-            />
-          </div>
-          <p className="mt-4 text-sm text-slate-500">
-            Unique click validation, IP filtering, rate limiting, and optional captcha are part of the anti-abuse
-            design.
-          </p>
-        </div>
-      </aside>
+      </div>
     </main>
   );
 }

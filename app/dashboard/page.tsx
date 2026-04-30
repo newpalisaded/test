@@ -10,71 +10,76 @@ export default function DashboardPage() {
   });
 
   return (
-    <main className="container py-10">
-      <div className="mb-8">
-        <p className="text-sm font-semibold uppercase tracking-[0.3em] text-brand-600">User dashboard</p>
-        <h1 className="mt-3 text-3xl font-black tracking-tight text-slate-950">Orders and referrals</h1>
-        <p className="mt-2 max-w-2xl text-slate-600">
-          Track manual crypto orders, referral earnings, and active unlock links from one place.
-        </p>
+    <main className="min-h-screen bg-fp-light-bg">
+      <div className="border-b border-fp-border bg-white">
+        <div className="container py-6">
+          <h1 className="text-2xl font-bold text-fp-dark">Dashboard</h1>
+          <p className="mt-1 text-sm text-fp-gray">
+            Track orders, referral earnings, and active unlock links.
+          </p>
+        </div>
       </div>
 
-      <section className="grid gap-5 lg:grid-cols-3">
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">
-          <p className="text-sm font-semibold text-slate-500">Pending orders</p>
-          <p className="mt-3 text-4xl font-black text-slate-950">2</p>
-          <p className="mt-2 text-sm text-slate-500">Awaiting admin payment verification.</p>
-        </div>
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">
-          <p className="text-sm font-semibold text-slate-500">Referral earnings</p>
-          <p className="mt-3 text-4xl font-black text-emerald-600">$14.70</p>
-          <p className="mt-2 text-sm text-slate-500">$0.05 is credited per validated click.</p>
-        </div>
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">
-          <p className="text-sm font-semibold text-slate-500">Delivered accounts</p>
-          <p className="mt-3 text-4xl font-black text-slate-950">1</p>
-          <p className="mt-2 text-sm text-slate-500">Manual delivery completed by support.</p>
-        </div>
-      </section>
-
-      <section className="mt-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <h2 className="text-xl font-black text-slate-950">Active referral links</h2>
-            <p className="text-sm text-slate-500">Share links and monitor progress toward free accounts.</p>
+      <div className="container py-6">
+        {/* Stats */}
+        <section className="grid gap-4 sm:grid-cols-3">
+          <div className="rounded-lg border border-fp-border bg-white p-5 shadow-card">
+            <p className="text-xs font-medium text-fp-gray">Pending orders</p>
+            <p className="mt-2 text-3xl font-bold text-fp-dark">2</p>
+            <p className="mt-1 text-xs text-fp-gray">Awaiting payment verification</p>
           </div>
-          <Link href="/marketplace" className="btn-secondary">
-            Find more accounts
-          </Link>
-        </div>
+          <div className="rounded-lg border border-fp-border bg-white p-5 shadow-card">
+            <p className="text-xs font-medium text-fp-gray">Referral earnings</p>
+            <p className="mt-2 text-3xl font-bold text-fp-blue">$14.70</p>
+            <p className="mt-1 text-xs text-fp-gray">$0.05 per validated click</p>
+          </div>
+          <div className="rounded-lg border border-fp-border bg-white p-5 shadow-card">
+            <p className="text-xs font-medium text-fp-gray">Delivered accounts</p>
+            <p className="mt-2 text-3xl font-bold text-fp-dark">1</p>
+            <p className="mt-1 text-xs text-fp-gray">Manual delivery completed</p>
+          </div>
+        </section>
 
-        <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200">
-          <table className="w-full min-w-[720px] text-left text-sm">
-            <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
-              <tr>
-                <th className="px-4 py-3">Account</th>
-                <th className="px-4 py-3">Clicks</th>
-                <th className="px-4 py-3">Earned</th>
-                <th className="px-4 py-3">Goal</th>
-                <th className="px-4 py-3">Referral link</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-200">
-              {activeLinks.map((link) => (
-                <tr key={link.id}>
-                  <td className="px-4 py-4 font-semibold text-slate-900">{link.listing?.title}</td>
-                  <td className="px-4 py-4 text-slate-600">{link.clicks}</td>
-                  <td className="px-4 py-4 text-emerald-600">{formatCurrency(link.earnings)}</td>
-                  <td className="px-4 py-4 text-slate-600">{formatCurrency(link.target)}</td>
-                  <td className="px-4 py-4 font-mono text-xs text-brand-700">
-                    https://vaultgg.example/r/{link.code}
-                  </td>
+        {/* Referral Table */}
+        <section className="mt-6 rounded-lg border border-fp-border bg-white p-5 shadow-card">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 className="text-base font-bold text-fp-dark">Active referral links</h2>
+              <p className="text-xs text-fp-gray">Share links to earn free accounts</p>
+            </div>
+            <Link href="/marketplace" className="btn-secondary">
+              Find more accounts
+            </Link>
+          </div>
+
+          <div className="mt-5 overflow-x-auto">
+            <table className="w-full min-w-[680px] text-left text-sm">
+              <thead className="border-b border-fp-border text-[11px] uppercase tracking-wider text-fp-gray">
+                <tr>
+                  <th className="px-3 py-2.5">Account</th>
+                  <th className="px-3 py-2.5">Clicks</th>
+                  <th className="px-3 py-2.5">Earned</th>
+                  <th className="px-3 py-2.5">Goal</th>
+                  <th className="px-3 py-2.5">Referral link</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
+              </thead>
+              <tbody className="divide-y divide-fp-border">
+                {activeLinks.map((link) => (
+                  <tr key={link.id} className="hover:bg-fp-light-bg">
+                    <td className="px-3 py-3 font-medium text-fp-dark">{link.listing?.title}</td>
+                    <td className="px-3 py-3 text-fp-gray">{link.clicks}</td>
+                    <td className="px-3 py-3 font-medium text-fp-blue">{formatCurrency(link.earnings)}</td>
+                    <td className="px-3 py-3 text-fp-gray">{formatCurrency(link.target)}</td>
+                    <td className="px-3 py-3 font-mono text-[11px] text-fp-blue">
+                      https://vaultgg.example/r/{link.code}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
     </main>
   );
 }

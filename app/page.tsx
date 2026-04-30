@@ -10,95 +10,108 @@ export default async function HomePage() {
 
   return (
     <main>
-      <section className="relative overflow-hidden border-b border-slate-200 bg-white">
-        <div className="absolute inset-y-0 right-0 hidden w-1/2 bg-gradient-to-br from-emerald-100 via-sky-100 to-white lg:block" />
-        <div className="container relative grid gap-10 py-16 lg:grid-cols-[1.1fr_0.9fr] lg:py-24">
-          <div>
-            <span className="rounded-full bg-emerald-100 px-4 py-2 text-sm font-semibold text-emerald-700">
-              -50% on every imported listing
-            </span>
-            <h1 className="mt-6 max-w-3xl text-4xl font-black tracking-tight text-slate-950 md:text-6xl">
-              Gaming accounts marketplace with crypto checkout and referral rewards.
-            </h1>
-            <p className="mt-5 max-w-2xl text-lg text-slate-600">
-              Browse API-synced accounts, pay manually in BTC, ETH, or USDT, or unlock products for free by sharing referral links.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link className="btn-primary" href="/marketplace">
-                Browse accounts
-              </Link>
-              <Link className="btn-secondary" href="/marketplace#earn-free">
-                Earn a free account
-              </Link>
-            </div>
-            <div className="mt-8 grid gap-3 text-sm text-slate-600 sm:grid-cols-3">
-              {["Verified imports", "Secure crypto process", "Manual delivery"].map((item) => (
-                <div key={item} className="rounded-2xl border border-slate-200 bg-white/80 p-4 shadow-sm">
-                  <div className="text-lg font-bold text-slate-950">{item}</div>
-                  <div className="mt-1">Built for review before fulfilment.</div>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="rounded-[2rem] border border-slate-200 bg-white p-5 shadow-2xl">
-            <div className="rounded-[1.5rem] bg-slate-950 p-5 text-white">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-semibold text-emerald-300">
-                  {liveListings.length > 0 ? "Live Lolz feed" : "Demo feed preview"}
-                </span>
-                <span className="rounded-full bg-white/10 px-3 py-1 text-xs">10 min cache</span>
-              </div>
-              <div className="mt-6 space-y-4">
-                {featured.slice(0, 3).map((listing) => (
-                  <div key={listing.id} className="rounded-2xl bg-white/10 p-4">
-                    <div className="flex justify-between gap-4">
-                      <div>
-                        <p className="text-sm text-slate-300">{listing.category}</p>
-                        <p className="font-bold">{listing.title}</p>
-                      </div>
-                      <p className="font-black text-emerald-300">${listing.discountedPrice}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+      {/* Hero */}
+      <section className="border-b border-fp-border bg-white">
+        <div className="container py-12 text-center">
+          <h1 className="text-3xl font-bold text-fp-dark md:text-4xl">
+            Marketplace for Gamers
+          </h1>
+          <p className="mx-auto mt-3 max-w-xl text-fp-gray">
+            Buy discounted gaming accounts with crypto. Every listing is 50% off marketplace price.
+            Verified sellers, manual delivery after payment confirmation.
+          </p>
+          <div className="mt-6 flex items-center justify-center gap-3">
+            <Link href="/marketplace" className="btn-primary">
+              Browse accounts
+            </Link>
+            <Link href="/dashboard" className="btn-secondary">
+              Earn free accounts
+            </Link>
           </div>
         </div>
       </section>
 
-      <section className="container py-12">
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <div>
-            <p className="text-sm font-bold uppercase tracking-[0.3em] text-emerald-600">Featured drops</p>
-            <h2 className="mt-2 text-3xl font-black text-slate-950">Popular accounts</h2>
+      {/* Game Categories */}
+      <section className="border-b border-fp-border bg-fp-light-bg">
+        <div className="container py-8">
+          <div className="flex items-center justify-between">
+            <h2 className="text-lg font-bold text-fp-dark">Games</h2>
+            <Link href="/marketplace" className="text-sm font-medium text-fp-blue hover:text-fp-blue-hover">
+              View all →
+            </Link>
           </div>
-          <Link href="/marketplace" className="font-semibold text-emerald-700 hover:text-emerald-800">
-            View all listings
-          </Link>
-        </div>
-        <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {featured.map((listing) => (
-            <ProductCard key={listing.id} listing={listing} />
-          ))}
-        </div>
-      </section>
-
-      <section className="container pb-16">
-        <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
-          <h2 className="text-2xl font-black text-slate-950">Shop by game</h2>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-6">
             {categories.map((category) => (
               <Link
                 key={category}
                 href={`/marketplace?category=${encodeURIComponent(category)}`}
-                className="rounded-full border border-slate-200 px-5 py-3 font-semibold text-slate-700 hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700"
+                className="flex flex-col items-center gap-2 rounded-lg border border-fp-border bg-white p-4 text-center shadow-card transition hover:shadow-card-hover hover:border-fp-blue"
               >
-                {category}
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-fp-blue-light text-fp-blue">
+                  <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M10 2a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 0110 2zM10 15a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 0110 15zM10 7a3 3 0 100 6 3 3 0 000-6zM15.657 5.404a.75.75 0 10-1.06-1.06l-1.061 1.06a.75.75 0 001.06 1.06l1.06-1.06zM6.464 14.596a.75.75 0 10-1.06-1.06l-1.06 1.06a.75.75 0 001.06 1.06l1.06-1.06zM18 10a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0118 10zM5 10a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 015 10zM14.596 15.657a.75.75 0 001.06-1.06l-1.06-1.061a.75.75 0 10-1.06 1.06l1.06 1.06zM5.404 6.464a.75.75 0 001.06-1.06l-1.06-1.06a.75.75 0 10-1.06 1.06l1.06 1.06z" />
+                  </svg>
+                </div>
+                <span className="text-sm font-medium text-fp-dark">{category}</span>
               </Link>
             ))}
           </div>
         </div>
       </section>
+
+      {/* Featured Listings */}
+      <section className="bg-white">
+        <div className="container py-10">
+          <div className="flex items-center justify-between">
+            <h2 className="text-lg font-bold text-fp-dark">Popular accounts</h2>
+            <Link href="/marketplace" className="text-sm font-medium text-fp-blue hover:text-fp-blue-hover">
+              View all →
+            </Link>
+          </div>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {featured.map((listing) => (
+              <ProductCard key={listing.id} listing={listing} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Trust Banner */}
+      <section className="border-t border-fp-border bg-fp-light-bg">
+        <div className="container py-8">
+          <div className="grid gap-6 text-center sm:grid-cols-3">
+            {[
+              { title: "Verified Sellers", desc: "All accounts imported from trusted sources" },
+              { title: "Crypto Payments", desc: "Pay with BTC, ETH, or USDT" },
+              { title: "Manual Delivery", desc: "Admin-reviewed before fulfillment" },
+            ].map((item) => (
+              <div key={item.title} className="flex flex-col items-center gap-2">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-fp-blue-light text-fp-blue">
+                  <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clipRule="evenodd" />
+                  </svg>
+                </div>
+                <h3 className="font-semibold text-fp-dark">{item.title}</h3>
+                <p className="text-sm text-fp-gray">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-fp-border bg-white">
+        <div className="container py-6">
+          <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
+            <p className="text-sm text-fp-gray">© 2026 VaultGG. Gaming accounts marketplace.</p>
+            <div className="flex gap-4 text-sm text-fp-gray">
+              <Link href="/marketplace" className="hover:text-fp-blue">Terms</Link>
+              <Link href="/marketplace" className="hover:text-fp-blue">Privacy</Link>
+              <Link href="/marketplace" className="hover:text-fp-blue">Support</Link>
+            </div>
+          </div>
+        </div>
+      </footer>
     </main>
   );
 }

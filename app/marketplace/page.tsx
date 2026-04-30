@@ -2,21 +2,24 @@ import { ProductCard } from "@/components/product-card";
 import { categories, listings } from "@/lib/data";
 import { getLiveLztListings } from "@/lib/lzt";
 
+type SearchParams = {
+  category?: string;
+  q?: string;
+  max?: string;
+};
+
 type MarketplacePageProps = {
-  searchParams?: {
-    category?: string;
-    q?: string;
-    max?: string;
-  };
+  searchParams?: Promise<SearchParams>;
 };
 
 export default async function MarketplacePage({ searchParams }: MarketplacePageProps) {
+  const params: SearchParams = searchParams ? await searchParams : {};
   const liveListings = await getLiveLztListings();
   const marketplaceListings = liveListings.length > 0 ? liveListings : listings;
   const marketplaceCategories = Array.from(new Set(marketplaceListings.map((listing) => listing.category)));
-  const activeCategory = searchParams?.category;
-  const query = searchParams?.q?.toLowerCase().trim() ?? "";
-  const maxPrice = searchParams?.max ? Number(searchParams.max) : undefined;
+  const activeCategory = params.category;
+  const query = params.q?.toLowerCase().trim() ?? "";
+  const maxPrice = params.max ? Number(params.max) : undefined;
 
   const filteredListings = marketplaceListings.filter((listing) => {
     const matchesCategory = !activeCategory || listing.category === activeCategory;
@@ -31,83 +34,107 @@ export default async function MarketplacePage({ searchParams }: MarketplacePageP
   });
 
   return (
-    <main className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-10 sm:px-6 lg:px-8">
-      <section className="rounded-[2rem] bg-gradient-to-r from-slate-950 via-slate-900 to-emerald-950 p-8 text-white shadow-2xl">
-        <div className="max-w-3xl">
-          <p className="text-sm font-bold uppercase tracking-[0.3em] text-emerald-300">Marketplace</p>
-          <h1 className="mt-3 text-4xl font-black tracking-tight sm:text-5xl">Discounted gaming accounts</h1>
-          <p className="mt-4 text-lg text-slate-300">
-            Browse imported listings with transparent 50% pricing, manual crypto checkout, and referral
-            unlock options.
+    <main className="bg-fp-light-bg min-h-screen">
+      {/* Page Header */}
+      <section className="border-b border-fp-border bg-white">
+        <div className="container py-6">
+          <h1 className="text-2xl font-bold text-fp-dark">Marketplace</h1>
+          <p className="mt-1 text-sm text-fp-gray">
+            Browse {marketplaceListings.length} gaming accounts with 50% discount
           </p>
         </div>
       </section>
 
-      <section className="grid gap-6 lg:grid-cols-[280px_1fr]">
-        <aside className="h-fit rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 className="text-lg font-black text-slate-950">Filters</h2>
-          <form className="mt-5 flex flex-col gap-4">
-            <label className="text-sm font-bold text-slate-700" htmlFor="q">
-              Search
-              <input
-                className="mt-2 w-full rounded-2xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-emerald-500"
-                defaultValue={searchParams?.q}
-                id="q"
-                name="q"
-                placeholder="Game, rank, title..."
-              />
-            </label>
-            <label className="text-sm font-bold text-slate-700" htmlFor="category">
-              Game
-              <select
-                className="mt-2 w-full rounded-2xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-emerald-500"
-                defaultValue={activeCategory}
-                id="category"
-                name="category"
-              >
-                <option value="">All games</option>
-                {marketplaceCategories.map((category) => (
-                  <option key={category} value={category}>
-                    {category}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="text-sm font-bold text-slate-700" htmlFor="max">
-              Max discounted price
-              <input
-                className="mt-2 w-full rounded-2xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-emerald-500"
-                defaultValue={searchParams?.max}
-                id="max"
-                min="1"
-                name="max"
-                placeholder="100"
-                type="number"
-              />
-            </label>
-            <button className="rounded-2xl bg-slate-950 px-5 py-3 text-sm font-black text-white transition hover:bg-slate-800">
-              Apply filters
-            </button>
-          </form>
-        </aside>
+      <div className="container py-6">
+        <div className="grid gap-6 lg:grid-cols-[240px_1fr]">
+          {/* Sidebar Filters */}
+          <aside className="h-fit rounded-lg border border-fp-border bg-white p-5 shadow-card">
+            <h2 className="text-sm font-bold text-fp-dark">Filters</h2>
+            <form className="mt-4 flex flex-col gap-4">
+              <label className="block">
+                <span className="text-xs font-medium text-fp-gray">Search</span>
+                <input
+                  className="mt-1.5 w-full rounded-md border border-fp-border bg-fp-light-bg px-3 py-2 text-sm outline-none transition focus:border-fp-blue focus:bg-white"
+                  defaultValue={params.q}
+                  name="q"
+                  placeholder="Game, rank, title..."
+                />
+              </label>
+              <label className="block">
+                <span className="text-xs font-medium text-fp-gray">Game</span>
+                <select
+                  className="mt-1.5 w-full rounded-md border border-fp-border bg-fp-light-bg px-3 py-2 text-sm outline-none transition focus:border-fp-blue focus:bg-white"
+                  defaultValue={activeCategory}
+                  name="category"
+                >
+                  <option value="">All games</option>
+                  {marketplaceCategories.map((category) => (
+                    <option key={category} value={category}>
+                      {category}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="block">
+                <span className="text-xs font-medium text-fp-gray">Max price</span>
+                <input
+                  className="mt-1.5 w-full rounded-md border border-fp-border bg-fp-light-bg px-3 py-2 text-sm outline-none transition focus:border-fp-blue focus:bg-white"
+                  defaultValue={params.max}
+                  min="1"
+                  name="max"
+                  placeholder="$100"
+                  type="number"
+                />
+              </label>
+              <button className="rounded-md bg-fp-blue px-4 py-2 text-sm font-semibold text-white transition hover:bg-fp-blue-hover">
+                Apply
+              </button>
+            </form>
 
-        <div>
-          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <h2 className="text-2xl font-black text-slate-950">{filteredListings.length} accounts found</h2>
-              <p className="text-sm text-slate-500">Verified seller, secure payment, manual delivery.</p>
+            {/* Category quick links */}
+            <div className="mt-6 border-t border-fp-border pt-4">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-fp-gray">Categories</h3>
+              <div className="mt-3 flex flex-col gap-1">
+                {categories.map((category) => (
+                  <a
+                    key={category}
+                    href={`/marketplace?category=${encodeURIComponent(category)}`}
+                    className={`rounded px-2 py-1.5 text-sm transition hover:bg-fp-light-bg ${
+                      activeCategory === category
+                        ? "font-semibold text-fp-blue bg-fp-blue-light"
+                        : "text-fp-dark"
+                    }`}
+                  >
+                    {category}
+                  </a>
+                ))}
+              </div>
             </div>
-            <span className="rounded-full bg-red-50 px-4 py-2 text-sm font-black text-red-600">
-              Every listing is -50%
-            </span>
-          </div>
-          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {filteredListings.map((listing) => (
-              <ProductCard key={listing.id} listing={listing} />
-            ))}
+          </aside>
+
+          {/* Main Content */}
+          <div>
+            <div className="mb-4 flex items-center justify-between">
+              <p className="text-sm text-fp-gray">
+                <span className="font-semibold text-fp-dark">{filteredListings.length}</span> accounts found
+              </p>
+              <span className="rounded bg-red-50 px-2.5 py-1 text-xs font-semibold text-red-600">
+                All listings -50%
+              </span>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              {filteredListings.map((listing) => (
+                <ProductCard key={listing.id} listing={listing} />
+              ))}
+            </div>
+            {filteredListings.length === 0 && (
+              <div className="rounded-lg border border-fp-border bg-white p-12 text-center">
+                <p className="text-fp-gray">No accounts match your filters.</p>
+              </div>
+            )}
           </div>
         </div>
-      </section>
+      </div>
     </main>
   );
 }

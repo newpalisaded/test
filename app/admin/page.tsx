@@ -11,90 +11,100 @@ const statCards = [
 
 export default function AdminPage() {
   return (
-    <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <div className="flex flex-col gap-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:flex-row md:items-center md:justify-between">
-        <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.25em] text-brand-600">Admin panel</p>
-          <h1 className="mt-2 text-3xl font-bold text-slate-950">Marketplace operations</h1>
-          <p className="mt-2 max-w-2xl text-sm text-slate-600">
-            Review payments, manage wallets, monitor referral abuse signals, and keep account delivery manual until verification is complete.
-          </p>
+    <main className="min-h-screen bg-fp-light-bg">
+      {/* Header */}
+      <div className="border-b border-fp-border bg-white">
+        <div className="container flex flex-col gap-4 py-6 md:flex-row md:items-center md:justify-between">
+          <div>
+            <h1 className="text-2xl font-bold text-fp-dark">Admin Panel</h1>
+            <p className="mt-1 text-sm text-fp-gray">
+              Review payments, manage wallets, and monitor referrals.
+            </p>
+          </div>
+          <Link href="/api/lzt/sync" className="rounded-md bg-fp-dark px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-opacity-90">
+            Preview sync API
+          </Link>
         </div>
-        <Link href="/api/lzt/sync" className="rounded-2xl bg-slate-950 px-5 py-3 text-sm font-semibold text-white shadow-sm">
-          Preview sync API
-        </Link>
       </div>
 
-      <section className="mt-6 grid gap-4 md:grid-cols-4">
-        {statCards.map((stat) => (
-          <div key={stat.label} className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
-            <p className="text-sm text-slate-500">{stat.label}</p>
-            <p className="mt-2 text-3xl font-bold text-slate-950">{stat.value}</p>
-            <p className="mt-1 text-xs font-semibold text-brand-700">{stat.detail}</p>
-          </div>
-        ))}
-      </section>
+      <div className="container py-6">
+        {/* Stats */}
+        <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {statCards.map((stat) => (
+            <div key={stat.label} className="rounded-lg border border-fp-border bg-white p-4 shadow-card">
+              <p className="text-xs font-medium text-fp-gray">{stat.label}</p>
+              <p className="mt-2 text-2xl font-bold text-fp-dark">{stat.value}</p>
+              <p className="mt-1 text-[11px] font-medium text-fp-blue">{stat.detail}</p>
+            </div>
+          ))}
+        </section>
 
-      <section className="mt-8 grid gap-6 lg:grid-cols-[1.3fr_0.7fr]">
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 className="text-xl font-bold text-slate-950">Payment verification queue</h2>
-          <div className="mt-5 space-y-4">
-            {orders.map((order) => (
-              <div key={order.id} className="rounded-2xl border border-slate-200 p-4">
-                <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-                  <div>
-                    <p className="font-semibold text-slate-950">{order.accountTitle}</p>
-                    <p className="mt-1 text-sm text-slate-500">
-                      {order.buyerEmail} · {formatCurrency(order.totalUsd)} · {order.coin}
-                    </p>
-                    <p className="mt-1 text-xs text-slate-400">TXID: {order.txid || "Waiting for buyer upload"}</p>
+        {/* Content Grid */}
+        <section className="mt-6 grid gap-6 lg:grid-cols-[1.3fr_0.7fr]">
+          {/* Payment Queue */}
+          <div className="rounded-lg border border-fp-border bg-white p-5 shadow-card">
+            <h2 className="text-base font-bold text-fp-dark">Payment verification queue</h2>
+            <div className="mt-4 space-y-3">
+              {orders.map((order) => (
+                <div key={order.id} className="rounded-md border border-fp-border p-4">
+                  <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
+                    <div>
+                      <p className="text-sm font-semibold text-fp-dark">{order.accountTitle}</p>
+                      <p className="mt-0.5 text-xs text-fp-gray">
+                        {order.buyerEmail} · {formatCurrency(order.totalUsd)} · {order.coin}
+                      </p>
+                      <p className="mt-0.5 text-[11px] text-fp-gray">TXID: {order.txid || "Waiting for buyer"}</p>
+                    </div>
+                    <span className="w-fit rounded bg-amber-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-700">
+                      {order.status.replaceAll("_", " ")}
+                    </span>
                   </div>
-                  <span className="w-fit rounded-full bg-amber-50 px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-amber-700">
-                    {order.status.replaceAll("_", " ")}
-                  </span>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <button className="rounded-md bg-fp-blue px-3 py-1.5 text-xs font-semibold text-white">Approve</button>
+                    <button className="rounded-md border border-fp-border px-3 py-1.5 text-xs font-semibold text-fp-dark">Reject</button>
+                    <button className="rounded-md border border-fp-border px-3 py-1.5 text-xs font-semibold text-fp-dark">Mark delivered</button>
+                  </div>
                 </div>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  <button className="rounded-xl bg-brand-600 px-4 py-2 text-sm font-semibold text-white">Approve</button>
-                  <button className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700">Reject</button>
-                  <button className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700">Mark delivered</button>
-                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Sidebar */}
+          <div className="space-y-4">
+            {/* Wallets */}
+            <div className="rounded-lg border border-fp-border bg-white p-5 shadow-card">
+              <h2 className="text-base font-bold text-fp-dark">Wallet addresses</h2>
+              <div className="mt-3 space-y-2.5">
+                {walletAddresses.map((wallet) => (
+                  <div key={wallet.coin} className="rounded-md bg-fp-light-bg p-3">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm font-semibold text-fp-dark">{wallet.coin}</span>
+                      <span className="text-[10px] font-bold uppercase text-fp-blue">{wallet.network}</span>
+                    </div>
+                    <p className="mt-1.5 break-all font-mono text-[11px] text-fp-gray">{wallet.address}</p>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-        </div>
+            </div>
 
-        <div className="space-y-6">
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 className="text-xl font-bold text-slate-950">Wallet addresses</h2>
-            <div className="mt-4 space-y-3">
-              {walletAddresses.map((wallet) => (
-                <div key={wallet.coin} className="rounded-2xl bg-slate-50 p-4">
-                  <div className="flex items-center justify-between">
-                    <span className="font-semibold text-slate-950">{wallet.coin}</span>
-                    <span className="text-xs font-bold uppercase text-brand-700">{wallet.network}</span>
+            {/* Inventory */}
+            <div className="rounded-lg border border-fp-border bg-white p-5 shadow-card">
+              <h2 className="text-base font-bold text-fp-dark">Synced inventory</h2>
+              <div className="mt-3 space-y-2">
+                {listings.map((listing) => (
+                  <div key={listing.id} className="flex items-center justify-between rounded-md bg-fp-light-bg p-3">
+                    <div>
+                      <p className="text-sm font-medium text-fp-dark">{listing.title}</p>
+                      <p className="text-[11px] text-fp-gray">{listing.category}</p>
+                    </div>
+                    <span className="text-sm font-bold text-fp-blue">{formatDiscountedPrice(listing)}</span>
                   </div>
-                  <p className="mt-2 break-all font-mono text-xs text-slate-600">{wallet.address}</p>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
-
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 className="text-xl font-bold text-slate-950">Synced inventory</h2>
-            <div className="mt-4 space-y-3">
-              {listings.map((listing) => (
-                <div key={listing.id} className="flex items-center justify-between rounded-2xl bg-slate-50 p-4">
-                  <div>
-                    <p className="font-semibold text-slate-950">{listing.title}</p>
-                    <p className="text-sm text-slate-500">{listing.category}</p>
-                  </div>
-                  <span className="text-sm font-bold text-brand-700">{formatDiscountedPrice(listing)}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </main>
   );
 }

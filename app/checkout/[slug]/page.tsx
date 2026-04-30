@@ -18,85 +18,98 @@ export default async function CheckoutPage({ params }: CheckoutPageProps) {
   }
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="mb-6">
-        <Link href={`/products/${listing.slug}`} className="text-sm font-semibold text-emerald-700">
-          Back to account
-        </Link>
+    <main className="min-h-screen bg-fp-light-bg">
+      {/* Breadcrumb */}
+      <div className="border-b border-fp-border bg-white">
+        <div className="container py-3">
+          <nav className="flex items-center gap-2 text-sm text-fp-gray">
+            <Link href="/marketplace" className="hover:text-fp-blue">Marketplace</Link>
+            <span>›</span>
+            <Link href={`/products/${listing.slug}`} className="hover:text-fp-blue">{listing.title}</Link>
+            <span>›</span>
+            <span className="text-fp-dark">Checkout</span>
+          </nav>
+        </div>
       </div>
 
-      <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-        <section className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
-          <p className="text-sm font-semibold uppercase tracking-[0.3em] text-emerald-600">Manual crypto checkout</p>
-          <h1 className="mt-3 text-3xl font-black text-slate-950">Complete your payment</h1>
-          <p className="mt-3 text-slate-600">
-            Send the exact amount in crypto, then submit your TXID for manual verification. Account delivery starts
-            after an admin confirms the payment.
-          </p>
+      <div className="container py-8">
+        <div className="grid gap-6 lg:grid-cols-[1fr_380px]">
+          {/* Payment Info */}
+          <div className="rounded-lg border border-fp-border bg-white p-6 shadow-card">
+            <p className="text-xs font-bold uppercase tracking-wider text-fp-blue">Manual crypto checkout</p>
+            <h1 className="mt-2 text-xl font-bold text-fp-dark">Complete your payment</h1>
+            <p className="mt-2 text-sm text-fp-gray">
+              Send the exact amount in crypto, then submit your TXID for manual verification.
+              Account delivery starts after an admin confirms the payment.
+            </p>
 
-          <div className="mt-8 rounded-2xl bg-slate-950 p-6 text-white">
-            <p className="text-sm text-slate-300">Amount due</p>
-            <p className="mt-1 text-4xl font-black">{formatCurrency(listing.discountedPrice)}</p>
-            <p className="mt-2 text-sm text-slate-400">50% discounted marketplace price</p>
-          </div>
+            {/* Amount Due */}
+            <div className="mt-6 rounded-md bg-fp-dark p-5 text-white">
+              <p className="text-xs text-gray-400">Amount due</p>
+              <p className="mt-1 text-3xl font-bold">{formatCurrency(listing.discountedPrice)}</p>
+              <p className="mt-1 text-xs text-gray-400">50% discounted marketplace price</p>
+            </div>
 
-          <div className="mt-8 space-y-4">
-            {walletAddresses.map((wallet) => (
-              <div key={wallet.coin} className="rounded-2xl border border-slate-200 p-5">
-                <div className="flex items-center justify-between gap-4">
-                  <div>
-                    <p className="text-sm text-slate-500">{wallet.network}</p>
-                    <h2 className="text-xl font-bold text-slate-950">{wallet.coin}</h2>
+            {/* Wallet Addresses */}
+            <div className="mt-6 space-y-3">
+              {walletAddresses.map((wallet) => (
+                <div key={wallet.coin} className="rounded-md border border-fp-border p-4">
+                  <div className="flex items-center justify-between gap-4">
+                    <div>
+                      <p className="text-xs text-fp-gray">{wallet.network}</p>
+                      <h2 className="text-base font-bold text-fp-dark">{wallet.coin}</h2>
+                    </div>
+                    <span className="rounded bg-green-50 px-2 py-0.5 text-[10px] font-bold text-green-700">
+                      Accepted
+                    </span>
                   </div>
-                  <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-700">
-                    Accepted
-                  </span>
+                  <code className="mt-3 block overflow-x-auto rounded bg-fp-light-bg p-2.5 text-xs text-fp-dark">
+                    {wallet.address}
+                  </code>
                 </div>
-                <code className="mt-4 block overflow-x-auto rounded-xl bg-slate-100 p-3 text-sm text-slate-800">
-                  {wallet.address}
-                </code>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </section>
 
-        <aside className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 className="text-2xl font-black text-slate-950">Submit TXID</h2>
-          <form className="mt-6 space-y-4">
-            <label className="block">
-              <span className="text-sm font-semibold text-slate-700">Email address</span>
-              <input
-                className="mt-2 w-full rounded-2xl border border-slate-200 px-4 py-3 outline-none ring-emerald-200 focus:ring-4"
-                placeholder="you@example.com"
-                type="email"
-              />
-            </label>
-            <label className="block">
-              <span className="text-sm font-semibold text-slate-700">Coin sent</span>
-              <select className="mt-2 w-full rounded-2xl border border-slate-200 px-4 py-3 outline-none ring-emerald-200 focus:ring-4">
-                {walletAddresses.map((wallet) => (
-                  <option key={wallet.coin}>{wallet.coin}</option>
-                ))}
-              </select>
-            </label>
-            <label className="block">
-              <span className="text-sm font-semibold text-slate-700">Transaction hash (TXID)</span>
-              <textarea
-                className="mt-2 h-28 w-full rounded-2xl border border-slate-200 px-4 py-3 outline-none ring-emerald-200 focus:ring-4"
-                placeholder="Paste your transaction hash"
-              />
-            </label>
-            <button
-              type="button"
-              className="w-full rounded-2xl bg-emerald-600 px-5 py-4 font-black text-white shadow-sm transition hover:bg-emerald-700"
-            >
-              I Paid - Request Verification
-            </button>
-          </form>
-          <div className="mt-6 rounded-2xl bg-amber-50 p-4 text-sm text-amber-900">
-            Crypto payments are manually reviewed and are not reversible. Use the exact amount and network shown above.
+          {/* TXID Form */}
+          <div className="h-fit rounded-lg border border-fp-border bg-white p-6 shadow-card">
+            <h2 className="text-lg font-bold text-fp-dark">Submit TXID</h2>
+            <form className="mt-4 space-y-4">
+              <label className="block">
+                <span className="text-xs font-medium text-fp-gray">Email address</span>
+                <input
+                  className="mt-1.5 w-full rounded-md border border-fp-border bg-fp-light-bg px-3 py-2.5 text-sm outline-none transition focus:border-fp-blue focus:bg-white"
+                  placeholder="you@example.com"
+                  type="email"
+                />
+              </label>
+              <label className="block">
+                <span className="text-xs font-medium text-fp-gray">Coin sent</span>
+                <select className="mt-1.5 w-full rounded-md border border-fp-border bg-fp-light-bg px-3 py-2.5 text-sm outline-none transition focus:border-fp-blue focus:bg-white">
+                  {walletAddresses.map((wallet) => (
+                    <option key={wallet.coin}>{wallet.coin}</option>
+                  ))}
+                </select>
+              </label>
+              <label className="block">
+                <span className="text-xs font-medium text-fp-gray">Transaction hash (TXID)</span>
+                <textarea
+                  className="mt-1.5 h-24 w-full rounded-md border border-fp-border bg-fp-light-bg px-3 py-2.5 text-sm outline-none transition focus:border-fp-blue focus:bg-white"
+                  placeholder="Paste your transaction hash"
+                />
+              </label>
+              <button
+                type="button"
+                className="w-full rounded-md bg-fp-blue px-4 py-3 text-sm font-semibold text-white transition hover:bg-fp-blue-hover"
+              >
+                I Paid — Request Verification
+              </button>
+            </form>
+            <div className="mt-4 rounded-md bg-amber-50 p-3 text-xs text-amber-800">
+              Crypto payments are manually reviewed and are not reversible. Use the exact amount and network shown.
+            </div>
           </div>
-        </aside>
+        </div>
       </div>
     </main>
   );
